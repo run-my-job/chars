@@ -1,15 +1,15 @@
 name: "CI/Rust"
 on:
-  workflow_call:
+  workflow_call: null
 
 jobs:
   tests:
     strategy:
       fail-fast: false
       matrix:
-        rust_toolchain: ["nightly","stable"]
+        rust_toolchain: ["nightly", "stable"]
         cargo_test_args: [""]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: boinkor-net/ci-baseline-rust/actions/test@main
@@ -20,7 +20,7 @@ jobs:
           apt_install_packages: ""
 
   rust_fmt:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: boinkor-net/ci-baseline-rust/actions/fmt@main
@@ -29,7 +29,7 @@ jobs:
           manifest_dir: .
 
   clippy:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: boinkor-net/ci-baseline-rust/actions/clippy@main
@@ -38,7 +38,7 @@ jobs:
           apt_install_packages: ""
 
   cargo_deny:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: boinkor-net/ci-baseline-rust/actions/cargo_deny@main
